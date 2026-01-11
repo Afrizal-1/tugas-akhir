@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Aplikasi Catatan</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f3f3;
+        }
+
+        .container {
+            width: 320px;
+            background: white;
+            margin: 80px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        textarea {
+            width: 100%;
+            height: 80px;
+            padding: 8px;
+            margin-bottom: 10px;
+            resize: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 8px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        ul {
+            padding: 0;
+            margin-top: 15px;
+        }
+
+        li {
+            list-style: none;
+            background: #eaeaea;
+            padding: 8px;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 5px;
+        }
+
+        li button {
+            background: red;
+            color: white;
+            border: none;
+            padding: 4px 6px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Catatan Saya</h2>
+        <textarea id="noteInput" placeholder="Tulis catatan..."></textarea>
+        <button onclick="simpanCatatan()">Simpan</button>
+        <ul id="noteList"></ul>
+    </div>
+
+    <script>
+        let notes = JSON.parse(localStorage.getItem("notes")) || [];
+
+        function tampilkanCatatan() {
+            let list = document.getElementById("noteList");
+            list.innerHTML = "";
+
+            notes.forEach((note, index) => {
+                let li = document.createElement("li");
+                li.innerHTML = `
+                    ${note}
+                    <button onclick="hapusCatatan(${index})">Hapus</button>
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        function simpanCatatan() {
+            let input = document.getElementById("noteInput");
+
+            if (input.value === "") {
+                alert("Catatan tidak boleh kosong!");
+                return;
+            }
+
+            notes.push(input.value);
+            localStorage.setItem("notes", JSON.stringify(notes));
+            input.value = "";
+            tampilkanCatatan();
+        }
+
+        function hapusCatatan(index) {
+            notes.splice(index, 1);
+            localStorage.setItem("notes", JSON.stringify(notes));
+            tampilkanCatatan();
+        }
+
+        tampilkanCatatan();
+    </script>
+
+</body>
+</html>
